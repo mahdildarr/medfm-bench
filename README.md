@@ -79,7 +79,7 @@ Figures produced by the run:
 
 ### Colab (recommended)
 
-Open the notebook with the badge above, select a T4 GPU and run all cells. Features and results are stored on Google Drive after every dataset. The full run takes roughly 1.5 to 2.5 hours; `QUICK = True` runs the two small datasets in about 15 minutes.
+Open the notebook with the badge above, select a T4 GPU and run all cells. The full run takes roughly 1.5 to 2.5 hours; `QUICK = True` runs the two small datasets in about 15 minutes. The last cell downloads the results as a zip file.
 
 ### Locally
 
