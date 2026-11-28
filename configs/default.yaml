@@ -1,0 +1,25 @@
+# Full benchmark. Expect roughly 1.5-2.5 hours on a Colab T4 GPU.
+datasets: [pneumoniamnist, breastmnist, bloodmnist, organamnist]
+backbones: [resnet50_imagenet, dinov2_vitb14, biomedclip, rad_dino, xrv_densenet121]
+baseline: resnet50_imagenet
+
+image_size: 224
+fractions: [0.01, 0.1, 1.0]
+seeds: [0, 1, 2]          # repeated subsets for the 1% and 10% settings
+n_boot: 1000              # bootstrap resamples for confidence intervals
+zero_shot: true           # BiomedCLIP zero-shot on every dataset
+
+finetune:                 # end-to-end fine-tuning of one general and one medical model
+  backbones: [resnet50_imagenet, biomedclip]
+  fraction: 1.0
+  epochs: 10
+  batch_size: 32
+  lr_head: 0.001
+  lr_backbone: 0.00001
+  patience: 3
+
+batch_size: 64
+device: auto
+data_dir: data
+cache_dir: cache
+results_dir: results

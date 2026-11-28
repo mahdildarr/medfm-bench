@@ -1,0 +1,20 @@
+# Offline smoke test: synthetic data, random tiny CNN, runs in seconds on CPU.
+datasets: [synthetic]
+backbones: [tiny_cnn]
+baseline: tiny_cnn
+image_size: 64
+fractions: [0.1, 1.0]
+seeds: [0, 1]
+n_boot: 100
+zero_shot: false
+finetune:
+  backbones: [tiny_cnn]
+  fraction: 1.0
+  epochs: 2
+  batch_size: 32
+  lr_backbone: 0.001
+batch_size: 64
+device: cpu
+progress: false
+cache_dir: /tmp/medfm_smoke/cache
+results_dir: /tmp/medfm_smoke/results
